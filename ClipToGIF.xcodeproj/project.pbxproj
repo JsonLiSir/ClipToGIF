@@ -1,0 +1,26 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 56;
+    objects = {
+        000000000000000000000001 = {isa = PBXProject; buildConfigurationList = 000000000000000000000002; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base); mainGroup = 000000000000000000000003; productRefGroup = 000000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000005); };
+        000000000000000000000003 = {isa = PBXGroup; children = (000000000000000000000006, 000000000000000000000007, 000000000000000000000008, 000000000000000000000004); sourceTree = "<group>"; };
+        000000000000000000000004 = {isa = PBXGroup; children = (000000000000000000000009); name = Products; sourceTree = "<group>"; };
+        000000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/ClipToGIF/ClipApp.swift"; sourceTree = "<group>"; };
+        000000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/ClipToGIF/GIFEncoder.swift"; sourceTree = "<group>"; };
+        000000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+        000000000000000000000009 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClipToGIF.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        000000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = 00000000000000000000000A; buildPhases = (00000000000000000000000B); buildRules = (); dependencies = (); name = ClipToGIF; productName = ClipToGIF; productReference = 000000000000000000000009; productType = "com.apple.product-type.application"; };
+        00000000000000000000000B = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000000C, 00000000000000000000000D); runOnlyForDeploymentPostprocessing = 0; };
+        00000000000000000000000C = {isa = PBXBuildFile; fileRef = 000000000000000000000006; };
+        00000000000000000000000D = {isa = PBXBuildFile; fileRef = 000000000000000000000007; };
+        000000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000E, 00000000000000000000000F); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        00000000000000000000000A = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000010, 000000000000000000000011); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        00000000000000000000000E = {isa = XCBuildConfiguration; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 13.0; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ONLY_ACTIVE_ARCH = YES; }; name = Debug; };
+        00000000000000000000000F = {isa = XCBuildConfiguration; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 13.0; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
+        000000000000000000000010 = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = ClipToGIF; PRODUCT_BUNDLE_IDENTIFIER = local.cliptogif.editor; INFOPLIST_FILE = Info.plist; CODE_SIGN_IDENTITY = "-"; CODE_SIGN_STYLE = Manual; }; name = Debug; };
+        000000000000000000000011 = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = ClipToGIF; PRODUCT_BUNDLE_IDENTIFIER = local.cliptogif.editor; INFOPLIST_FILE = Info.plist; CODE_SIGN_IDENTITY = "-"; CODE_SIGN_STYLE = Manual; }; name = Release; };
+    };
+    rootObject = 000000000000000000000001;
+}
