@@ -8,9 +8,10 @@ let infoPlist = URL(fileURLWithPath: #filePath)
 
 let package = Package(
     name: "ClipToGIF",
+    defaultLocalization: "en",
     platforms: [.macOS(.v13)],
     targets: [
-        .executableTarget(name: "ClipToGIF", linkerSettings: [
+        .executableTarget(name: "ClipToGIF", resources: [.process("Resources")], linkerSettings: [
             // Xcode can also run the package as a standalone Mach-O executable.
             .unsafeFlags(["-Xlinker", "-sectcreate", "-Xlinker", "__TEXT",
                           "-Xlinker", "__info_plist", "-Xlinker", infoPlist.path])

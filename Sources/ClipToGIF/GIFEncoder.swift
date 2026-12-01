@@ -6,9 +6,9 @@ enum ClipError: LocalizedError {
     case invalidVideo, invalidRange, writeFailed
     var errorDescription: String? {
         switch self {
-        case .invalidVideo: return "无法读取视频，请选择本机可播放的视频文件。"
-        case .invalidRange: return "请选择有效的开始和结束时间。"
-        case .writeFailed: return "无法写入 GIF，请检查保存位置和磁盘空间。"
+        case .invalidVideo: return AppLanguage.current.text("This video could not be read. Choose a file your Mac can play.")
+        case .invalidRange: return AppLanguage.current.text("Choose valid start and end times.")
+        case .writeFailed: return AppLanguage.current.text("Could not save the GIF. Check the destination and available disk space.")
         }
     }
 }
@@ -67,7 +67,7 @@ enum GIFEncoder {
             guard process.terminationStatus == 0,
                   let gif = CGImageSourceCreateWithURL(output as CFURL, nil), CGImageSourceGetCount(gif) > 0 else {
                 throw NSError(domain: "ClipToGIF", code: 1,
-                              userInfo: [NSLocalizedDescriptionKey: lastError.isEmpty ? "所选片段未能生成画面。" : lastError])
+                              userInfo: [NSLocalizedDescriptionKey: [AppLanguage.current.text("Could not generate frames for this selection."), lastError].filter { !$0.isEmpty }.joined(separator: "\n")])
             }
             await progress(1)
         } onCancel: {

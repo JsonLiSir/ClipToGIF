@@ -22,8 +22,19 @@ private final class ClipApplicationDelegate: NSObject, NSApplicationDelegate {
 struct ClipApp: App {
     @NSApplicationDelegateAdaptor(ClipApplicationDelegate.self) private var delegate
 
+    @State private var language = AppLanguage.current
+
     var body: some Scene {
-        Window("视频转 GIF", id: "editor") { Editor() }
+        Window(language.text("Video to GIF"), id: "editor") {
+            Editor(language: language)
+                .environment(\.layoutDirection, language.isRightToLeft ? .rightToLeft : .leftToRight)
+                .onReceive(NotificationCenter.default.publisher(for: NSLocale.currentLocaleDidChangeNotification)) { _ in
+                    language = .current
+                }
+                .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                    language = .current
+                }
+        }
             .defaultSize(width: 800, height: 650)
     }
 }
@@ -46,6 +57,7 @@ private func stamp(_ seconds: Double) -> String {
 
 @MainActor
 private struct Editor: View {
+    let language: AppLanguage
     @State private var player = AVPlayer()
     @State private var source: URL?
     @State private var duration = 0.0
@@ -69,11 +81,11 @@ private struct Editor: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("视频转 GIF").font(.title2.bold())
-                    Text(source?.lastPathComponent ?? "选择视频开始剪辑").foregroundStyle(.secondary).lineLimit(1)
+                    Text(language.text("Video to GIF")).font(.title2.bold())
+                    Text(source?.lastPathComponent ?? language.text("Choose a video to start editing")).foregroundStyle(.secondary).lineLimit(1)
                 }
                 Spacer()
-                Button("导入视频…", action: choose).keyboardShortcut("o").disabled(busy || loading)
+                Button(language.text("Import Video…"), action: choose).keyboardShortcut("o").disabled(busy || loading)
             }
             ZStack {
                 RoundedRectangle(cornerRadius: 10).fill(Color.black)
@@ -81,7 +93,7 @@ private struct Editor: View {
                     Monitor(player: player).clipShape(RoundedRectangle(cornerRadius: 10))
                 } else if !loading {
                     Button(action: choose) {
-                        Label("选择视频", systemImage: "film").padding(5)
+                        Label(language.text("Choose Video"), systemImage: "film").padding(5)
                     }
                 }
                 if loading { ProgressView().padding().background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8)) }
@@ -92,38 +104,38 @@ private struct Editor: View {
                 Text(stamp(duration))
             }.font(.system(.body, design: .monospaced)).disabled(source == nil || busy || loading)
             HStack {
-                Button("设为起点") { start = position; stop(); saved = nil }
+                Button(language.text("Set Start")) { start = position; stop(); saved = nil }
                 Text(stamp(start)).monospacedDigit()
                 Spacer()
                 Text(stamp(end)).monospacedDigit()
-                Button("设为终点") { end = position; stop(); saved = nil }
+                Button(language.text("Set End")) { end = position; stop(); saved = nil }
             }.disabled(source == nil || busy || loading)
             HStack {
-                Button(previewing ? "停止预览" : "预览选段") { previewing ? stop() : preview() }
+                Button(previewing ? language.text("Stop Preview") : language.text("Preview Selection")) { previewing ? stop() : preview() }
                     .disabled(!valid || busy || loading)
                 if source != nil {
-                    Text(valid ? String(format: "已选 %.2f 秒", end - start) : "终点须晚于起点")
+                    Text(valid ? language.format("Selected: %@ s", (end - start).formatted(.number.precision(.fractionLength(2)).locale(.autoupdatingCurrent))) : language.text("The end must be later than the start."))
                         .foregroundStyle(.secondary)
                 }
             }
             Divider()
             HStack {
-                Picker("最长边", selection: $edge) {
-                    ForEach([320,480,720,1080], id: \.self) { Text("\($0) px").tag($0) }
+                Picker(language.text("Longest Edge"), selection: $edge) {
+                    ForEach([320,480,720,1080], id: \.self) { Text(language.format("%@ px", $0.formatted())).tag($0) }
                 }.fixedSize()
-                Picker("帧率", selection: $fps) {
-                    ForEach([5,10,12,15,20,25], id: \.self) { Text("\($0) fps").tag($0) }
+                Picker(language.text("Frame Rate"), selection: $fps) {
+                    ForEach([5,10,12,15,20,25], id: \.self) { Text(language.format("%@ fps", $0.formatted())).tag($0) }
                 }.fixedSize()
                 Spacer()
-                Button("导出 GIF…", action: export).buttonStyle(.borderedProminent).disabled(!valid)
+                Button(language.text("Export GIF…"), action: export).buttonStyle(.borderedProminent).disabled(!valid)
             }.disabled(busy || loading)
             HStack {
                 if busy {
                     ProgressView(value: progress)
-                    Text("\(Int(progress * 100))%").monospacedDigit()
-                    Button("取消") { job?.cancel() }
+                    Text(progress.formatted(.percent.precision(.fractionLength(0)))).monospacedDigit()
+                    Button(language.text("Cancel")) { job?.cancel() }
                 } else if let saved {
-                    Text("已保存").foregroundStyle(.secondary)
+                    Text(language.text("Saved")).foregroundStyle(.secondary)
                     Button(saved.lastPathComponent) { NSWorkspace.shared.activateFileViewerSelecting([saved]) }
                 }
             }.frame(minHeight: 24)
@@ -136,8 +148,8 @@ private struct Editor: View {
             if time >= end || (player.rate == 0 && time >= end - 0.02) { stop(); seek(end) }
         }
         .onDisappear { stop(); job?.cancel() }
-        .alert("操作未完成", isPresented: Binding(get: {failure != nil}, set: { if !$0 { failure = nil } })) {
-            Button("好") { failure = nil }
+        .alert(language.text("Couldn’t Complete the Operation"), isPresented: Binding(get: {failure != nil}, set: { if !$0 { failure = nil } })) {
+            Button(language.text("OK")) { failure = nil }
         } message: { Text(failure ?? "") }
     }
 

@@ -3,8 +3,10 @@
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>ClipToGIF</string>
 <key>CFBundleIdentifier</key><string>local.cliptogif.editor</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>en</string><string>zh-Hans</string><string>zh-Hant</string><string>ja</string><string>ko</string><string>es</string><string>fr</string><string>de</string><string>ar</string></array>
 <key>CFBundleName</key><string>ClipToGIF</string>
-<key>CFBundleDisplayName</key><string>视频转 GIF</string>
+<key>CFBundleDisplayName</key><string>ClipToGIF</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleVersion</key><string>1</string>
 <key>CFBundleShortVersionString</key><string>1.0</string>
